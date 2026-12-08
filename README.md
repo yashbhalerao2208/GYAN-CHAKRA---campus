@@ -223,7 +223,7 @@ Ready for zero-config static deployment on **Vercel** (`vercel.json`) or **Netli
 
 ## 🌐 11. Live Application Link
 
-> 🚀 **Live Deployment:** **[LIVE_URL_PLACEHOLDER]**
+> 🚀 **Live Deployment:** **https://agent-6b17c41c8501460c6--gyan-chakra-campus-xopj.netlify.app**
 
 ---
 
