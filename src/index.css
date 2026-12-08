@@ -1,0 +1,257 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #070b14;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    @apply transition-colors duration-150;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid #38bdf8;
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth GPU-composited capability marquee */
+@keyframes gcMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.gc-marquee-track {
+  animation: gcMarquee 28s linear infinite;
+}
+
+.gc-marquee:hover .gc-marquee-track {
+  animation-play-state: paused;
+}
+
+.mode-reduced-motion .gc-marquee-track {
+  animation: none !important;
+}
+
+/* Flowing chord animation for active Chakra cycles */
+@keyframes gcChordFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.gc-flow-chord {
+  animation: gcChordFlow 1.4s linear infinite;
+}
+
+@keyframes gcSlowSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gc-slow-spin {
+  animation: gcSlowSpin 28s linear infinite;
+  transform-origin: center;
+}
+
+.gc-radar-sweep {
+  animation: gcSlowSpin 6s linear infinite;
+  transform-origin: 180px 180px;
+}
+
+@keyframes gcShockwave {
+  0% {
+    r: 21;
+    opacity: 0.9;
+  }
+  100% {
+    r: 38;
+    opacity: 0;
+  }
+}
+
+.gc-shockwave {
+  animation: gcShockwave 1.8s ease-out infinite;
+}
+
+/* Modern Midnight Slate-Indigo Theme (Default) */
+.theme-dark {
+  background-color: #090d16;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 15% -5%, rgba(56, 189, 248, 0.1), transparent),
+    radial-gradient(ellipse 65% 45% at 85% 0%, rgba(99, 102, 241, 0.12), transparent);
+  color: #f1f5f9;
+}
+
+.theme-dark .gc-card {
+  background-color: rgba(15, 23, 42, 0.82);
+  color: #f1f5f9;
+  border-color: rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 28px -12px rgba(2, 6, 23, 0.7);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-dark .gc-card:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.theme-dark .gc-subpanel {
+  background-color: rgba(30, 41, 59, 0.65);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+.theme-dark .gc-muted {
+  color: #94a3b8;
+}
+
+.theme-dark .gc-badge {
+  background-color: rgba(49, 46, 129, 0.4);
+  color: #c7d2fe;
+  border-color: rgba(129, 140, 248, 0.35);
+}
+
+.theme-dark input:not([type='range']):not([type='checkbox']),
+.theme-dark select {
+  background-color: #0b1120;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+/* Clean Crisp Light Theme */
+.theme-light {
+  background-color: #f4f7fb;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 15% -5%, rgba(56, 189, 248, 0.08), transparent),
+    radial-gradient(ellipse 65% 45% at 85% 0%, rgba(99, 102, 241, 0.08), transparent);
+  color: #0f172a;
+}
+
+.theme-light .gc-card {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.07);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-light .gc-card:hover {
+  border-color: #cbd5e1;
+}
+
+.theme-light .gc-subpanel {
+  background-color: #f8fafc;
+  color: #1e293b;
+  border-color: #e2e8f0;
+}
+
+.theme-light .gc-muted {
+  color: #64748b;
+}
+
+.theme-light .gc-badge {
+  background-color: #eef2ff;
+  color: #3730a3;
+  border-color: #c7d2fe;
+}
+
+.theme-light input:not([type='range']):not([type='checkbox']),
+.theme-light select {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+/* Accessibility Mode: High Contrast */
+.mode-high-contrast {
+  background-color: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+
+.mode-high-contrast .gc-card {
+  background-color: #050505 !important;
+  color: #ffffff !important;
+  border-color: #fde047 !important;
+  border-width: 2px !important;
+  box-shadow: none !important;
+}
+
+.mode-high-contrast .gc-muted {
+  color: #f1f5f9 !important;
+}
+
+.mode-high-contrast .gc-subpanel {
+  background-color: #121212 !important;
+  color: #ffffff !important;
+  border-color: #fde047 !important;
+}
+
+.mode-high-contrast .gc-badge {
+  background-color: #fde047 !important;
+  color: #000000 !important;
+  border-color: #fde047 !important;
+}
+
+/* Accessibility Mode: Dyslexia-Friendly */
+.mode-dyslexic {
+  font-family: 'Atkinson Hyperlegible', Verdana, Arial, sans-serif !important;
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+  line-height: 1.65;
+}
+
+/* Accessibility Mode: Reduced Motion */
+.mode-reduced-motion *,
+.mode-reduced-motion *::before,
+.mode-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+.mode-reduced-motion .gc-flow-chord,
+.mode-reduced-motion .gc-slow-spin,
+.mode-reduced-motion .gc-radar-sweep,
+.mode-reduced-motion .gc-shockwave {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .gc-flow-chord,
+  .gc-slow-spin,
+  .gc-radar-sweep,
+  .gc-shockwave {
+    animation: none !important;
+  }
+}
